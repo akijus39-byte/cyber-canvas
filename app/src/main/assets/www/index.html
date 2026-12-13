@@ -113,7 +113,7 @@
 
   <div id="sizes"><button id="gearBtn" title="Pengaturan"><img class="tool" id="gearTool" src="src/icons/pencil.png" alt=""><img src="src/icons/gear.png" alt=""></button></div>
   <div id="gearPop"><button id="colorBtn" title="Warna"><span id="colorDot" style="background:#ff2b2b"></span><img src="src/colorwheel.png" alt=""></button><button id="modeBtn" title="Alat"><img src="src/icons/pencil.png" alt=""></button><button id="dlBtn" title="Download"><img src="src/icons/memory.png" alt=""></button><button id="undoPopBtn" title="Urungkan"><img src="src/icons/undo.png" alt=""></button><button id="landBtn" title="Landscape"><img src="src/icons/rotate.png" alt=""></button><button id="trashBtn" title="Hapus gambar"><img src="src/icons/trash.png" alt=""></button></div>
-  <div id="colorPop"><div class="crow"><button data-c="#ff2b2b" style="background:#ff2b2b" title="Merah"></button><button data-c="#2bff5d" style="background:#2bff5d" title="Hijau"></button><button data-c="#2b7bff" style="background:#2b7bff" title="Biru"></button><button data-c="#111111" style="background:#111111" title="Hitam"></button><button data-c="#8B4513" style="background:#8B4513" title="Coklat"></button><button data-c="#ffce4d" style="background:#ffce4d" title="Kuning"></button><button id="rainbowBtn" style="background:conic-gradient(#ff2b2b,#ffce4d,#2bff5d,#2b7bff,#c26bff,#ff2b2b)" title="Warna bebas"></button></div><div class="srow"><img class="slabel" src="src/icons/pencil.png" alt=""><div class="vol"><img class="track" src="src/icons/vol-track-p.png" alt=""><div class="fillw" id="pencilFill"><img src="src/icons/vol-fill-p.png" alt=""></div><img class="knob" id="pencilKnob" src="src/icons/knob-p.png" alt=""><input type="range" id="pencilSize" min="1" max="80" value="10"></div></div><div class="srow"><img class="slabel" src="src/icons/eraser.png" alt=""><div class="vol"><img class="track" src="src/icons/vol-track-e.png" alt=""><div class="fillw" id="eraserFill"><img src="src/icons/vol-fill-e.png" alt=""></div><img class="knob" id="eraserKnob" src="src/icons/knob-e.png" alt=""><input type="range" id="eraserSize" min="2" max="160" value="24"></div></div></div>
+  <div id="colorPop"><div class="crow"><button data-c="#ff2b2b" style="background:#ff2b2b" title="Merah"></button><button data-c="#2bff5d" style="background:#2bff5d" title="Hijau"></button><button data-c="#2b7bff" style="background:#2b7bff" title="Biru"></button><button data-c="#111111" style="background:#111111" title="Hitam"></button><button data-c="#8B4513" style="background:#8B4513" title="Coklat"></button><button data-c="#ffce4d" style="background:#ffce4d" title="Kuning"></button><button id="rainbowBtn" style="background:conic-gradient(#ff2b2b,#ffce4d,#2bff5d,#2b7bff,#c26bff,#ff2b2b)" title="Warna bebas"></button></div><div class="srow"><img class="slabel" src="src/icons/pencil.png" alt=""><div class="vol"><img class="track" src="src/icons/vol-track-p.png" alt=""><div class="fillw" id="pencilFill"><img src="src/icons/vol-fill-p.png" alt=""></div><img class="knob" id="pencilKnob" src="src/icons/knob-p.png" alt=""><input type="range" id="pencilSize" min="1" max="80" value="4"></div></div><div class="srow"><img class="slabel" src="src/icons/eraser.png" alt=""><div class="vol"><img class="track" src="src/icons/vol-track-e.png" alt=""><div class="fillw" id="eraserFill"><img src="src/icons/vol-fill-e.png" alt=""></div><img class="knob" id="eraserKnob" src="src/icons/knob-e.png" alt=""><input type="range" id="eraserSize" min="2" max="160" value="24"></div></div></div>
   <div id="modePop"><button id="pencilBtn" title="Pensil"><img src="src/icons/pencil.png" alt=""></button><button id="eraserBtn" title="Penghapus coretan"><img src="src/icons/eraser.png" alt=""></button><button id="bgEraseBtn" title="Penghapus background"><img src="src/icons/bgerase.png" alt=""></button></div>
   <div id="wheelPop"><div id="wheelBig"><div id="wheelCur"></div></div></div>
 </div>
@@ -152,7 +152,7 @@ setTimeout(hideSplash,4000);
 
 let iw=0,ih=0,hasImg=false;
 let scale=1,tx=0,ty=0,minScale=0.05;
-let drawing=false,drawMode=false,eraser=false,bgErase=false,color="#ff2b2b",bsize=10,eSize=24;
+let drawing=false,drawMode=false,eraser=false,bgErase=false,color="#ff2b2b",bsize=4,eSize=24;
 const OFFSET=70;
 let undo=[],redo=[];const MAXU=30;
 let pts=new Map(),pinch=null,pan=null,last=null,anchor=null;
@@ -433,7 +433,7 @@ async function restoreSaved(){let rec=null;try{rec=await idbGet();}catch(e){retu
     imgX.clearRect(0,0,iw,ih);imgX.drawImage(im,0,0);cachedImgURL=rec.img;
     if(rec.draw){const d=new Image();await new Promise((res,rej)=>{d.onload=res;d.onerror=rej;d.src=rec.draw;});
       drX.clearRect(0,0,iw,ih);drX.drawImage(d,0,0);}
-    if(rec.bsize){bsize=rec.bsize;$("pencilSize").value=bsize;syncVol("pencilSize");}
+    if(rec.bsize&&rec.bsize!==10){bsize=rec.bsize;$("pencilSize").value=bsize;syncVol("pencilSize");}
     if(rec.eSize){eSize=rec.eSize;$("eraserSize").value=eSize;syncVol("eraserSize");}
     if(rec.color){color=rec.color;$("colorDot").style.background=color;}
     hasImg=true;$("empty").style.display="none";undo=[];redo=[];updUndo();imgC.classList.add("sharp");fit();
