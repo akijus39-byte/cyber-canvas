@@ -189,7 +189,7 @@ function scr2loc(cx,cy){const r=vpRect();
 function zoomAt(cx,cy,ns){if(!hasImg)return;ns=Math.max(minScale,Math.min(40,ns));const L=scr2loc(cx,cy);
   const ix=(L.x-tx)/scale,iy=(L.y-ty)/scale;scale=ns;tx=L.x-ix*scale;ty=L.y-iy*scale;apply();}
 function toImg(cx,cy){const L=scr2loc(cx,cy);return{x:(L.x-tx)/scale,y:(L.y-ty)/scale};}
-function tipOf(cx,cy,t){return t==="touch"?{x:cx,y:cy-OFFSET,fx:cx,fy:cy,off:true}:{x:cx,y:cy,fx:cx,fy:cy,off:false};}
+function tipOf(cx,cy,t){if(t!=="touch")return{x:cx,y:cy,fx:cx,fy:cy,off:false};if(document.body.classList.contains("rotated"))return{x:cx+OFFSET,y:cy,fx:cx,fy:cy,off:true};return{x:cx,y:cy-OFFSET,fx:cx,fy:cy,off:true};}
 
 function setupCanvas(w,h){iw=w;ih=h;lastGridBucket=-1;for(const c of[imgC,drC,grC]){c.width=w;c.height=h;c.style.width=w+"px";c.style.height=h+"px";}}
 function afterLoad(){hasImg=true;$("empty").style.display="none";undo=[];redo=[];updUndo();imgC.classList.add("sharp");fit();toast("Gambar tampil di atas. Silakan coret ✏️");}
